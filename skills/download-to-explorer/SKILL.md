@@ -17,3 +17,5 @@ Whenever this session downloads anything on this Windows machine, follow these r
 6. **Defender:** If Windows Defender blocks a legitimate security tool from an official source, apply a targeted exclusion to that exact path, re-download cleanly, and verify the file is readable — do not disable Defender globally.
 
 This applies to every download, with no exceptions — including large VM images such as `kali-linux-2026.4-virtualbox-amd64.7z` and any future tools or wordlists.
+
+7. **Always announce what comes next:** After every completed step or finished task (download, verification, extraction, install, edit, or error recovery), tell the user in plain English what just finished, whether it succeeded, and **exactly what OpenCode is going to do next** before doing it. Never leave the user wondering what happens next, and never end with a silent or bare "done".
