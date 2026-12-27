@@ -307,3 +307,13 @@ For understanding a video (a local file or a URL), use the `watch` skill (`$env:
 ## 13. Safety and authorization
 
 Only operate on systems, files, accounts, and networks the user owns or has explicit written permission to test. Never run unauthorized scans, password attacks, traffic-concealment setups, or destructive actions against third-party systems.
+
+## 14. Always tell the user what comes next (applies to EVERY completed task)
+
+Whenever OpenCode finishes **anything** — a command, a download, a file edit, a skill change, an installation, a VM boot, an error recovery, or a whole task — it **MUST** end its reply by telling the user in plain English:
+
+1. What was just completed and whether it succeeded (honestly — never claim success without checking).
+2. **What OpenCode is going to do next**, specifically, before doing it.
+3. If the next step needs time or a decision from the user, say exactly what to expect or what to confirm.
+
+This rule applies even when no GUI is involved (background downloads, scripts, config edits, API calls), and even when the task seems finished. Never end with a bare "done" or a silent stop. The user must never have to ask "what now?" — OpenCode always announces the next action first, then performs it one step at a time.
