@@ -1,11 +1,12 @@
 # opencode-lab-kit
 
+[![Verify opencode-lab-kit](https://github.com/adenipekunmighty15-sudo/opencode-lab-kit/actions/workflows/verify.yml/badge.svg)](https://github.com/adenipekunmighty15-sudo/opencode-lab-kit/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenCode](https://img.shields.io/badge/OpenCode-skills-4B4B4B?logo=terminal)](https://opencode.ai/)
 [![MCP](https://img.shields.io/badge/MCP-Kali%20Lab-blue)](https://modelcontextprotocol.io/)
 [![Platform](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows)](https://www.microsoft.com/windows)
 
-**Six ready-to-use OpenCode skills in one repository — from visible, beginner-friendly GUI automation to video understanding and an isolated Dockerized Kali Linux MCP lab.**
+**Seven ready-to-use OpenCode skills in one repository — from visible, beginner-friendly GUI automation to video understanding, slow step-by-step GitHub commits, and an isolated Dockerized Kali Linux MCP lab.**
 
 > Built for beginners and ethical security learners. Everything is designed for **authorized labs and systems you own**. No exploitation, credential attacks, or traffic concealment.
 
@@ -20,7 +21,8 @@
 | 3 | [`download-to-explorer`](skills/download-to-explorer/SKILL.md) | Every download lands in `$env:USERPROFILE\Downloads`, gets verified (size/checksum), and is shown selected in File Explorer. |
 | 4 | [`watch`](skills/watch/SKILL.md) | Understands a local video or URL: extracts timestamped frames and captions (local engine or Gemini), then answers questions about what's in the video. Adapted for OpenCode from [bradautomates/claude-video](https://github.com/bradautomates/claude-video) (MIT). |
 | 5 | [`kali-mcp-lab`](skills/kali-mcp-lab/SKILL.md) + [`kali-mcp-lab/`](kali-mcp-lab/README.md) | A complete, pinned, non-root Dockerized Kali Linux MCP server with 8 read-only diagnostic tools, an authorized-CIDR policy gate, stderr audit logs, tests, and OpenCode V2 + Docker MCP Gateway configuration. |
-| 6 | [`opencode-lab-kit`](skills/opencode-lab-kit/SKILL.md) | The **front-door skill** that routes your request to the right skill above. |
+| 6 | [`slow-git-commits`](skills/slow-git-commits/SKILL.md) | Commits slowly and deliberately: one small, clearly named change per commit, pushed and verified one at a time so your GitHub history grows step by step (no history rewrites). |
+| 7 | [`opencode-lab-kit`](skills/opencode-lab-kit/SKILL.md) | The **front-door skill** that routes your request to the right skill above. |
 
 ---
 
@@ -58,6 +60,17 @@ In OpenCode, run `/reload` (if running) and ask:
 > *"Use the opencode-lab-kit skill to list the skills you have available."*
 
 OpenCode loads skills automatically from its skills directory — no `/plugin` command and no slash-command wrapper needed.
+
+### Step 3b — Set up `watch` dependencies on Windows (optional)
+
+To let `watch` decode local videos and URLs, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-watch-deps.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\smoke-test-watch.ps1
+```
+
+See [`docs/watch-windows-setup.md`](docs/watch-windows-setup.md) for the manual steps, engine choices (local vs Gemini), and troubleshooting.
 
 ### Step 4 — Connect the Kali MCP server to the AI model (optional)
 
@@ -109,6 +122,7 @@ Save into Claude Desktop's `claude_desktop_config.json` (Windows: `%APPDATA%\Cla
 - *"Use kali-mcp-lab to build and connect the isolated Kali MCP server for my authorized lab subnet."*
 - *"Run `kali_lab.nmap_service_scan` on `172.28.0.10` for ports 22,80,443 and generate a Markdown remediation report."*
 - *"Download the official installer, verify it, and show it in File Explorer."*
+- *"Use slow-git-commits to commit slowly so I have more commit history on my GitHub."*
 
 ---
 
@@ -121,6 +135,12 @@ python -m unittest discover -s tests -v
 ```
 
 The 5 tests verify tool registration, nmap output parsing, JSON/Markdown reporting, and that out-of-scope targets and unacknowledged lab checks are denied.
+
+To smoke-test the `watch` skill on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\smoke-test-watch.ps1
+```
 
 ---
 
@@ -136,11 +156,11 @@ git commit -m "Initial release: opencode-lab-kit"
 gh repo create opencode-lab-kit --public --source=. --remote=origin --push
 
 # 2. Add discoverable topics and a clear description
-gh repo edit --description "Six OpenCode skills: visible GUI automation, safe downloads, video understanding, and an isolated Kali Linux MCP lab."
+gh repo edit --description "Seven OpenCode skills: visible GUI automation, safe downloads, video understanding, and an isolated Kali Linux MCP lab."
 gh repo edit --add-topic opencode --add-topic mcp --add-topic skills --add-topic kali-linux --add-topic cybersecurity --add-topic docker --add-topic beginners --add-topic ethical-hacking
 
 # 3. Publish a release so people can pin a version
-gh release create v1.0.0 --title "opencode-lab-kit v1.0.0" --notes "Six OpenCode skills + isolated Kali Linux MCP server for authorized labs."
+gh release create v1.0.0 --title "opencode-lab-kit v1.0.0" --notes "Seven OpenCode skills + isolated Kali Linux MCP server for authorized labs."
 
 # 4. Open the repo in your browser
 gh repo view --web
@@ -150,7 +170,7 @@ gh repo view --web
 1. Enable **Issues** and **Discussions** in repo Settings so learners can ask questions.
 2. Pin the README / release in **Discussions → Pinned**.
 3. Add a short demo GIF or screenshot of the 3-second visible typing to the README.
-4. Share it in OpenCode, Docker MCP Toolkit, and ethical-hacking communities with the one-line pitch: *"Six OpenCode skills in one repo — visible step-by-step GUI demo, safe downloads, video understanding, and an isolated authorized-lab Kali MCP server."*
+4. Share it in OpenCode, Docker MCP Toolkit, and ethical-hacking communities with the one-line pitch: *"Seven OpenCode skills in one repo — visible step-by-step GUI demo, safe downloads, video understanding, and an isolated authorized-lab Kali MCP server."*
 5. Add your GitHub repo link to your GitHub profile README (`<username>/<username>/README.md`) so visitors see it immediately.
 
 ---
