@@ -57,7 +57,7 @@ Verify with `git log -1 --oneline` and `git status --short` (clean working tree)
 Some folders are published through `gh` without a local `.git` directory. Push **one file per commit** with `gh api`:
 
 ```powershell
-$gh = 'C:\Users\USER\Downloads\gh_2.108.0_windows_amd64\bin\gh.exe'
+$gh = 'gh'   # or the full path to gh.exe if it is not on PATH
 $repo = '<owner>/<repo>'
 $remote = 'path/in/repo.md'
 $local = 'C:\path\to\repo\path\in\repo.md'
