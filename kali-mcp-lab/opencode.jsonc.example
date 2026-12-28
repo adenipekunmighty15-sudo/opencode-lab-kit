@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "kali-lab": {
+        "type": "local",
+        "command": [
+          "docker", "run", "--rm", "-i",
+          "--network", "kali-lab-net",
+          "--memory", "1g", "--cpus", "2", "--pids-limit", "256",
+          "-e", "KALI_MCP_AUTHORIZED_CIDRS=172.28.0.0/16",
+          "-e", "KALI_MCP_HOST_MAP={\"dvwa\":\"172.28.0.10\"}",
+          "kali-mcp-lab:latest"
+        ],
+        "timeout": { "startup": 60000, "catalog": 30000, "execution": 300000 }
+      }
+    }
+  }
+}

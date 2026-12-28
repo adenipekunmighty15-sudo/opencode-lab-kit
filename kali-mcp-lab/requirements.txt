@@ -1,0 +1,4 @@
+# Pinned, verified against PyPI on 2026-12-27.
+# MCP Python SDK v2 requires Python >= 3.11 and supplies its own runtime deps.
+# All other logic in server.py uses the Python standard library only.
+mcp==2.4.1
